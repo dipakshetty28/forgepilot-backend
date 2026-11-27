@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="ForgePilot helps you plan code changes, review a diff, and decide what gets published to GitHub.">
+  <title>ForgePilot — Your code, your call</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-logo" aria-hidden="true">f<span class="brand-slash">/</span></span><div class="brand-name"><strong>ForgePilot</strong><small>Code, with a review step.</small></div></div>
+    <div class="nav-caption">Workspace</div>
+    <nav aria-label="Main navigation">
+      <a class="nav-item selected" href="#overview"><span class="nav-letter" aria-hidden="true">01</span> Overview</a>
+      <a class="nav-item" href="#projects"><span class="nav-letter" aria-hidden="true">02</span> Repositories</a>
+      <a class="nav-item" href="#create"><span class="nav-letter" aria-hidden="true">03</span> New task</a>
+      <a class="nav-item" href="#runs"><span class="nav-letter" aria-hidden="true">04</span> Activity</a>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="side-info"><span class="side-label">A little peace of mind</span><p>ForgePilot prepares the changes. <strong>You decide what happens next.</strong></p></div>
+    <div class="sidebar-footer">ForgePilot <span>v2.1</span></div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="menu-btn" id="toggle-menu" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <div class="breadcrumb">Your workspace <span class="breadcrumb-mark">/</span> <b>Overview</b></div>
+      <div class="top-actions"><span id="mode-chip" class="top-chip">Checking connection…</span><button class="small-button" id="settings-btn" type="button">Access key</button></div>
+    </header>
+    <main id="main" class="content">
+      <section id="overview" class="hero">
+        <div class="hero-content"><span class="eyebrow">FORGEPILOT / WORKSPACE</span><h1>A better way to make<br><em>small code changes.</em></h1><p>Choose a repository, describe what needs fixing, and review the proposed changes before anything reaches GitHub.</p>
+          <div class="hero-actions"><a class="btn primary" href="#create">Create a task <span aria-hidden="true">↗</span></a><a class="btn subtle" href="#projects">See your repositories</a></div>
+        </div>
+        <div class="hero-note"><span class="hero-note-line"></span><p><strong>Your call, every time.</strong><br>Nothing gets published unless you approve it and request a PR.</p></div>
+      </section>
+      <section class="summary-grid" aria-label="Run statistics">
+        <div class="stat"><span class="stat-top">All tasks</span><strong id="stat-total">—</strong></div>
+        <div class="stat"><span class="stat-top">Needs your review</span><strong id="stat-pending">—</strong></div>
+        <div class="stat"><span class="stat-top">Finished</span><strong id="stat-completed">—</strong></div>
+      </section>
+      <section id="projects" class="panel project-panel" aria-label="Connected projects">
+        <div class="panel-heading"><div><span class="section-kicker">Your repositories</span><h2>Pick up where you left off.</h2><p class="section-subtitle">Select a repository to work on. You can add another one any time.</p></div></div>
+        <div class="project-grid" id="project-grid"><div class="empty">Loading repositories…</div></div>
+        <details class="add-project" id="add-project"><summary>Add another repository <span aria-hidden="true">+</span></summary>
+          <form id="project-form" class="project-form">
+            <div class="field-row"><div><label for="project-name">Project name</label><input required id="project-name" placeholder="My next project" minlength="2" maxlength="80"></div><div><label for="project-repo">GitHub repository</label><input required id="project-repo" placeholder="owner/repository" pattern="[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+"></div></div>
+            <div class="field-row"><div><label for="project-branch">Base branch</label><input id="project-branch" required value="main" placeholder="main or master"></div><div><label for="project-description">Description <span class="optional">(optional)</span></label><input id="project-description" maxlength="400" placeholder="One line about the project"></div></div>
+            <label class="checkrow"><input type="checkbox" id="create-github-repo"><span><b>Make a new GitHub repository</b><small>Leave this unchecked to connect a repository you already have. New repositories are private by default.</small></span></label>
+            <label class="checkrow" id="new-repo-public-row" style="display:none"><input type="checkbox" id="make-repo-public"><span>Make the new repository public <small>Anyone on GitHub could see it.</small></span></label>
+            <p class="section-subtitle" id="project-add-help">In live mode, ForgePilot checks that it can read this repository through GitHub MCP.</p>
+            <div class="form-footer"><button class="btn primary" type="submit" id="add-project-btn">Save repository</button><span id="project-status" class="form-status" role="status"></span></div>
+          </form>
+        </details>
+      </section>
+      <div class="two-col">
+        <section id="create" class="panel form-panel">
+          <div class="panel-heading"><div><span class="section-kicker">Let's get to it</span><h2>New task</h2><p class="section-subtitle">A short description is enough to get started.</p></div></div>
+          <div class="notice" id="mode-notice"><strong>Trying the demo?</strong><span>It uses a sample calculator. No GitHub access needed, and no real repository is changed.</span></div>
+          <form id="task-form">
+            <label for="title">What are you working on?</label><input id="title" name="title" required minlength="6" maxlength="120" value="Handle division by zero gracefully" autocomplete="off">
+            <label for="instruction">A little more detail</label><textarea id="instruction" name="instruction" required minlength="12" maxlength="1600" rows="4">Improve the calculator divide function to explicitly raise ValueError with a clear error message when denominator is zero. Preserve other behavior and add regression coverage.</textarea>
+            <label for="project-selector">Repository</label><select id="project-selector" required aria-label="Select active GitHub project"></select>
+            <div class="selected-project-meta" id="selected-project-meta">Select a repository to see its branch.</div>
+            <div class="field-row"><div><label for="repo">GitHub path</label><input id="repo" name="repo" value="demo/calculator" readonly></div><div><label for="paths">Files to look at <span class="optional">(optional)</span></label><input id="paths" name="paths" value="calculator.py" placeholder="backend/app/main.py, frontend/app/page.tsx"></div></div>
+            <div class="inline-actions"><button type="button" class="small-button" id="browse-files-btn">Browse files</button><span class="section-subtitle" id="files-status">Available when connected to GitHub.</span></div>
+            <div id="files-list" class="file-list hidden" aria-label="Repository source files"></div>
+            <label class="checkrow publish-option"><input type="checkbox" id="publish_pr"><span><b>Open a draft pull request on GitHub</b><small>Only after you approve the diff and required checks are complete. Leave unchecked to keep the proposal in ForgePilot.</small></span></label>
+            <button class="btn primary full" type="submit" id="run-btn">Prepare changes <span aria-hidden="true">↗</span></button>
+            <p id="submit-message" class="form-status" role="status"></p>
+          </form>
+        </section>
+        <section id="pipeline" class="panel guide-panel"><div class="panel-heading"><div><span class="section-kicker">The short version</span><h2>What happens next?</h2></div></div>
+          <ol class="guide-steps">
+            <li><span class="guide-number">1</span><div><strong>ForgePilot reads the code</strong><p>It looks at the files you selected and puts together a proposed change.</p></div></li>
+            <li><span class="guide-number">2</span><div><strong>You look it over</strong><p>See the plan and a line-by-line diff. Approve it or send it back.</p></div></li>
+            <li><span class="guide-number">3</span><div><strong>Checks run, if enabled</strong><p>You'll see what actually ran. A syntax check is not the same as a test suite.</p></div></li>
+            <li><span class="guide-number">4</span><div><strong>Publish only if you asked</strong><p>A draft pull request is optional. Nothing is merged automatically.</p></div></li>
+          </ol>
+          <div class="guide-footnote">Want the technical details? They're in <code>docs/</code> in the source project.</div>
+        </section>
+      </div>
+      <section id="runs" class="panel runs-panel"><div class="panel-heading"><div><span class="section-kicker">Your recent work</span><h2>Activity</h2><p class="section-subtitle">Open a task to review its plan, changes, checks and PR status.</p></div><button class="small-button" id="refresh-btn">Refresh</button></div><div id="run-list" class="run-list"><div class="empty">Loading tasks…</div></div></section>
+      <section id="run-detail" class="panel detail-panel hidden" aria-live="polite"><div class="panel-heading"><div><span class="section-kicker">Review this task</span><h2 id="detail-title">Task details</h2><p class="section-subtitle" id="detail-id"></p></div><button id="export-btn" class="small-button">Export JSON</button></div><div id="detail-body"></div></section>
+      <footer>ForgePilot is a private development workspace. You approve every proposed change.</footer>
+    </main>
+  </div>
+</div>
+<dialog id="key-dialog" class="key-dialog" aria-labelledby="key-title">
+  <form method="dialog" id="key-form">
+    <div class="dialog-top"><h2 id="key-title">Workspace access</h2><button id="cancel-key" class="icon-button" value="cancel" aria-label="Close" type="button">×</button></div>
+    <p>Your <code>APP_API_KEY</code> is set in ForgePilot's <code>.env</code>. Enter the same key here to use the app. It's kept only for this browser tab.</p>
+    <label for="access-key-input">Access key</label><input id="access-key-input" type="password" autocomplete="off" placeholder="Paste your APP_API_KEY">
+    <div class="dialog-actions"><button type="button" class="small-button" id="clear-key">Clear key</button><button type="submit" class="btn primary">Save key</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ai-software-engineering-agent
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: RUN_MODE
+        value: demo
+      - key: PORT
+        value: 10000
+      - key: DATA_DIR
+        value: /app/data
+      - key: ALLOW_DOCKER_EXECUTION
+        value: 'false'
+      - key: PYTHONUNBUFFERED
+        value: '1'

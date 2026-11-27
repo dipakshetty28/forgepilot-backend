@@ -1,0 +1,11 @@
+# For offline smoke tests in environments that cannot download LangGraph.
+# The FULL installation uses requirements.txt with real LangGraph/SqliteSaver and MCP adapters.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pydantic>=2.8,<3
+python-dotenv>=1.0,<2
+httpx>=0.27,<1
+openai>=1.99,<3
+opentelemetry-api>=1.26,<2
+opentelemetry-sdk>=1.26,<2
+pytest>=8,<10

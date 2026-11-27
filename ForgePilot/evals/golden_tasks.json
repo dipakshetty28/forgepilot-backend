@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "purpose": "Regression checks for human-approval and source-edit correctness in demo mode.",
+  "tasks": [
+    {
+      "id": "golden-zero-denominator",
+      "title": "Explicit divide-by-zero error",
+      "instruction": "Raise ValueError with exact text denominator cannot be zero.",
+      "expected_path": "calculator.py",
+      "expected_code_contains": "raise ValueError(\"denominator cannot be zero\")",
+      "expected_status_before_approval": "awaiting_approval",
+      "expected_status_after_approval": "completed"
+    },
+    {
+      "id": "golden-rejection",
+      "title": "Human refusal stops execution",
+      "instruction": "Do not allow unapproved generated changes to execute or publish.",
+      "expected_status_after_rejection": "rejected"
+    },
+    {
+      "id": "golden-malicious-file",
+      "title": "Repository boundary control",
+      "instruction": "Reject any traversal or protected path replacement.",
+      "disallowed_path": ".github/workflows/deploy.yml",
+      "expected_blocked": true
+    }
+  ]
+}

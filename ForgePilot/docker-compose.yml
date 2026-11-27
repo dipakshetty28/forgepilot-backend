@@ -1,0 +1,30 @@
+services:
+  agent-platform:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DATA_DIR=/app/data
+      - RUN_MODE=${RUN_MODE:-demo}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - GITHUB_REPO_OWNER=${GITHUB_REPO_OWNER:-dipakshetty28}
+      - GITHUB_MCP_URL=${GITHUB_MCP_URL:-https://api.githubcopilot.com/mcp/}
+      - GITHUB_BASE_BRANCH=${GITHUB_BASE_BRANCH:-master}
+      - ALLOW_CUSTOM_MCP_SERVER=${ALLOW_CUSTOM_MCP_SERVER:-false}
+      - GITHUB_REPO_ALLOWLIST=${GITHUB_REPO_ALLOWLIST:-dipakshetty28/Nexterview}
+      - APP_API_KEY=${APP_API_KEY:-}
+      - INITIAL_PROJECT_REPO=${INITIAL_PROJECT_REPO:-dipakshetty28/Nexterview}
+      - INITIAL_PROJECT_NAME=${INITIAL_PROJECT_NAME:-Nexterview}
+      - INITIAL_PROJECT_DESCRIPTION=${INITIAL_PROJECT_DESCRIPTION:-FastAPI + Next.js interview platform}
+      - REQUIRE_DOCKER_FOR_PR=${REQUIRE_DOCKER_FOR_PR:-true}
+      # No Docker socket is mounted; live code execution is disabled in Compose.
+      - ALLOW_DOCKER_EXECUTION=false
+    volumes:
+      - agent-data:/app/data
+    restart: unless-stopped
+volumes:
+  agent-data:
